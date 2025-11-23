@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia Completo - Como Escrever uma Redação Perfeita</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --text: #34495e;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 2.5rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        header::before {
+            content: "✍️";
+            font-size: 4rem;
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            opacity: 0.1;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .progress-container {
+            background: var(--light);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #ddd;
+        }
+        
+        .progress-steps {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .step-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s;
+        }
+        
+        .step-indicator.active {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .step-number {
+            background: white;
+            color: var(--primary);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .step-indicator.active .step-number {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            min-height: 700px;
+        }
+        
+        @media (max-width: 900px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                display: none;
+            }
+        }
+        
+        .sidebar {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-right: 2px solid #e9ecef;
+        }
+        
+        .sidebar-title {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--secondary);
+        }
+        
+        .tips-list {
+            list-style: none;
+        }
+        
+        .tip-item {
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid var(--success);
+        }
+        
+        .content-area {
+            padding: 2rem;
+            position: relative;
+        }
+        
+        .step-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .step-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .step-title {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--secondary);
+        }
+        
+        .step-description {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+        
+        .examples-container {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-left: 4px solid var(--warning);
+        }
+        
+        .example-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .example-tab {
+            padding: 0.7rem 1.5rem;
+            background: #e9ecef;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .example-tab.active {
+            background: var(--warning);
+            color: white;
+        }
+        
+        .example-content {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 5px;
+            line-height: 1.7;
+        }
+        
+        .exercise-box {
+            background: #e8f5e9;
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem 0;
+            border-left: 4px solid var(--success);
+        }
+        
+        .exercise-title {
+            color: var(--success);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        textarea {
+            width: 100%;
+            min-height: 200px;
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            line-height: 1.6;
+            resize: vertical;
+            margin-bottom: 1rem;
+            transition: border 0.3s;
+        }
+        
+        textarea:focus {
+            border-color: var(--secondary);
+            outline: none;
+        }
+        
+        .btn {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-success {
+            background: var(--success);
+        }
+        
+        .btn-success:hover {
+            background: #219652;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px solid #eee;
+        }
+        
+        .checklist {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+        
+        .checklist li {
+            padding: 0.7rem 0;
+            padding-left: 2rem;
+            position: relative;
+        }
+        
+        .checklist li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+        }
+        
+        .structure-visual {
+            display: flex;
+            justify-content: space-between;
+            margin: 2rem 0;
+            text-align: center;
+        }
+        
+        .structure-part {
+            flex: 1;
+            padding: 1rem;
+            background: #f8f9fa;
+            margin: 0 0.5rem;
+            border-radius: 8px;
+            border-top: 4px solid var(--secondary);
+        }
+        
+        .structure-part.intro {
+            border-top-color: #e74c3c;
+        }
+        
+        .structure-part.development {
+            border-top-color: #f39c12;
+        }
+        
+        .structure-part.conclusion {
+            border-top-color: #27ae60;
+        }
+        
+        .part-title {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+        
+        .part-percentage {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        .vocabulary-box {
+            background: #e3f2fd;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .vocabulary-list {
+            columns: 2;
+            margin-top: 1rem;
+        }
+        
+        .vocabulary-list li {
+            padding: 0.3rem 0;
+        }
+        
+        .grading-criteria {
+            background: #fff3e0;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-left: 4px solid var(--warning);
+        }
+        
+        .criteria-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #ffecb3;
+        }
+        
+        .criteria-item:last-child {
+            border-bottom: none;
+        }
+        
+        .criteria-points {
+            font-weight: bold;
+            color: var(--warning);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .modal-title {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .close-modal {
+            float: right;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+        
+        .flashcard {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            margin: 1.5rem 0;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid #e9ecef;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+        
+        .flashcard:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .flashcard.flipped {
+            background: #f0f7ff;
+            border-color: var(--secondary);
+        }
+        
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .resource-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            border: 1px solid #e9ecef;
+            text-align: center;
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .resource-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .timer {
+            background: var(--primary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Guia Completo para Redação Nota 1000</h1>
+            <p class="subtitle">Aprenda passo a passo como estruturar, desenvolver e finalizar uma redação perfeita para ENEM, vestibulares e concursos</p>
+        </header>
+        
+        <div class="progress-container">
+            <div class="progress-steps">
+                <div class="step-indicator active" data-step="1">
+                    <div class="step-number">1</div>
+                    <div>Compreensão</div>
+                </div>
+                <div class="step-indicator" data-step="2">
+                    <div class="step-number">2</div>
+                    <div>Planejamento</div>
+                </div>
+                <div class="step-indicator" data-step="3">
+                    <div class="step-number">3</div>
+                    <div>Introdução</div>
+                </div>
+                <div class="step-indicator" data-step="4">
+                    <div class="step-number">4</div>
+                    <div>Desenvolvimento</div>
+                </div>
+                <div class="step-indicator" data-step="5">
+                    <div class="step-number">5</div>
+                    <div>Conclusão</div>
+                </div>
+                <div class="step-indicator" data-step="6">
+                    <div class="step-number">6</div>
+                    <div>Revisão</div>
+                </div>
+            </div>
+            <div class="timer">⏱️ Tempo estimado: 45min</div>
+        </div>
+        
+        <div class="main-content">
+            <div class="sidebar">
+                <h3 class="sidebar-title">Dicas Rápidas</h3>
+                <ul class="tips-list">
+                    <li class="tip-item">
+                        <strong>Leia atentamente</strong> a proposta e os textos de apoio
+                    </li>
+                    <li class="tip-item">
+                        <strong>Rascunhe</strong> suas ideias antes de começar
+                    </li>
+                    <li class="tip-item">
+                        <strong>Mantenha</strong> a estrutura dissertativa-argumentativa
+                    </li>
+                    <li class="tip-item">
+                        <strong>Use</strong> conectivos para ligar as ideias
+                    </li>
+                    <li class="tip-item">
+                        <strong>Revise</strong> cuidadosamente antes de entregar
+                    </li>
+                </ul>
+                
+                <div class="vocabulary-box">
+                    <h4>Conectivos Úteis</h4>
+                    <ul class="vocabulary-list">
+                        <li>Além disso</li>
+                        <li>Portanto</li>
+                        <li>No entanto</li>
+                        <li>Por outro lado</li>
+                        <li>Em suma</li>
+                        <li>Consequentemente</li>
+                        <li>Assim sendo</li>
+                        <li>Dessa forma</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="content-area">
+                <!-- PASSO 1 - COMPREENSÃO -->
+                <div class="step-content active" id="step-1">
+                    <h2 class="step-title">1. Compreensão do Tema</h2>
+                    <p class="step-description">
+                        O primeiro e mais importante passo é entender completamente o tema proposto. 
+                        Uma má interpretação pode levar toda a redação na direção errada.
+                    </p>
+                    
+                    <div class="examples-container">
+                        <div class="example-tabs">
+                            <button class="example-tab active" data-example="theme1">Exemplo 1</button>
+                            <button class="example-tab" data-example="theme2">Exemplo 2</button>
+                            <button class="example-tab" data-example="theme3">Exemplo 3</button>
+                        </div>
+                        <div class="example-content">
+                            <p><strong>Tema:</strong> "Desafios para a valorização da cultura indígena no Brasil contemporâneo"</p>
+                            <p><strong>Palavras-chave:</strong> desafios, valorização, cultura indígena, Brasil contemporâneo</p>
+                            <p><strong>O que NÃO fazer:</strong> Falar sobre a história dos indígenas no período colonial</p>
+                            <p><strong>O que fazer:</strong> Discutir problemas atuais como preconceito, falta de políticas públicas e apropriação cultural</p>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise-box">
+                        <h3 class="exercise-title">📝 Exercício Prático</h3>
+                        <p>Analise o tema abaixo e identifique:</p>
+                        <div class="flashcard" id="theme-flashcard">
+                            <div class="flashcard-front">
+                                <p><strong>Tema:</strong> "Os impactos da inteligência artificial no mercado de trabalho brasileiro"</p>
+                                <p style="margin-top: 1rem; font-size: 0.9rem; color: #666;">Clique para ver a análise</p>
+                            </div>
+                            <div class="flashcard-back" style="display: none;">
+                                <p><strong>Palavras-chave:</strong> impactos, inteligência artificial, mercado de trabalho, Brasil</p>
+                                <p><strong>Foco:</strong> Efeitos atuais e futuros da IA nos empregos</p>
+                                <p><strong>Limitações:</strong> Especificamente no contexto brasileiro</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist">
+                        <h4>Checklist de Compreensão:</h4>
+                        <ul>
+                            <li>Identifiquei todas as palavras-chave do tema</li>
+                            <li>Compreendi o recorte temporal e espacial</li>
+                            <li>Sei qual é o enfoque principal exigido</li>
+                            <li>Reconheci o que está fora dos limites do tema</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- PASSO 2 - PLANEJAMENTO -->
+                <div class="step-content" id="step-2">
+                    <h2 class="step-title">2. Planejamento e Estrutura</h2>
+                    <p class="step-description">
+                        Um bom planejamento é a base de uma redação bem-sucedida. 
+                        Dedique 5-10 minutos para organizar suas ideias antes de começar a escrever.
+                    </p>
+                    
+                    <div class="structure-visual">
+                        <div class="structure-part intro">
+                            <div class="part-title">Introdução</div>
+                            <div class="part-percentage">10-15%</div>
+                            <p>Apresente o tema e sua tese</p>
+                        </div>
+                        <div class="structure-part development">
+                            <div class="part-title">Desenvolvimento</div>
+                            <div class="part-percentage">70-75%</div>
+                            <p>Argumente e fundamente</p>
+                        </div>
+                        <div class="structure-part conclusion">
+                            <div class="part-title">Conclusão</div>
+                            <div class="part-percentage">10-15%</div>
+                            <p>Proponha soluções</p>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise-box">
+                        <h3 class="exercise-title">✏️ Rascunho Estruturado</h3>
+                        <p>Crie um esqueleto para o tema: "A persistência do racismo estrutural na sociedade brasileira"</p>
+                        
+                        <div class="vocabulary-box">
+                            <h4>Ideias para desenvolvimento:</h4>
+                            <ul>
+                                <li>Dados sobre desigualdade racial</li>
+                                <li>Falta de representatividade em posições de poder</li>
+                                <li>Violência policial seletiva</li>
+                                <li>Falta de políticas afirmativas eficazes</li>
+                            </ul>
+                        </div>
+                        
+                        <textarea placeholder="Escreva seu rascunho aqui..."></textarea>
+                        <button class="btn" id="save-draft">Salvar Rascunho</button>
+                    </div>
+                </div>
+                
+                <!-- PASSO 3 - INTRODUÇÃO -->
+                <div class="step-content" id="step-3">
+                    <h2 class="step-title">3. Escrevendo a Introdução</h2>
+                    <p class="step-description">
+                        A introdução deve apresentar o tema de forma clara e direta, 
+                        contextualizando o leitor e apresentando sua tese (ponto de vista).
+                    </p>
+                    
+                    <div class="examples-container">
+                        <div class="example-tabs">
+                            <button class="example-tab active" data-example="intro1">Modelo 1</button>
+                            <button class="example-tab" data-example="intro2">Modelo 2</button>
+                            <button class="example-tab" data-example="intro3">Modelo 3</button>
+                        </div>
+                        <div class="example-content">
+                            <p><strong>Estrutura básica:</strong> Contexto + Problematização + Tese</p>
+                            <p><em>"A Constituição Federal de 1988 assegura a todos os cidadãos o direito à educação de qualidade. No entanto, 
+                            a realidade brasileira evidencia profundas desigualdades no acesso ao ensino superior. Nesse contexto, 
+                            é fundamental discutir a importância das políticas de ação afirmativa para a democratização do ensino."</em></p>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise-box">
+                        <h3 class="exercise-title">🖊️ Pratique sua Introdução</h3>
+                        <p>Tema: "Os desafios da mobilidade urbana nas grandes cidades brasileiras"</p>
+                        <textarea placeholder="Escreva sua introdução aqui... (4-5 linhas)"></textarea>
+                        <button class="btn" onclick="analyzeIntroduction()">Analisar Introdução</button>
+                    </div>
+                    
+                    <div class="checklist">
+                        <h4>Checklist da Introdução:</h4>
+                        <ul>
+                            <li>Apresentei o tema de forma clara</li>
+                            <li>Contextualizei o problema</li>
+                            <li>Apresentei minha tese (ponto de vista)</li>
+                            <li>Usei de 4 a 5 linhas</li>
+                            <li>Evitei generalizações vagas</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Outros passos seriam implementados seguindo o mesmo padrão -->
+                
+                <div class="navigation">
+                    <button class="btn" id="prev-btn" disabled>Anterior</button>
+                    <button class="btn btn-success" id="next-btn">Próximo</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de análise -->
+    <div class="modal" id="analysis-modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">×</button>
+            <h3 class="modal-title">Análise da sua Introdução</h3>
+            <div id="modal-content">
+                <!-- Conteúdo será preenchido via JavaScript -->
+            </div>
+            <button class="btn" onclick="closeModal()" style="margin-top: 1rem;">Fechar</button>
+        </div>
+    </div>
+
+    <script>
+        // Elementos do DOM
+        const stepIndicators = document.querySelectorAll('.step-indicator');
+        const stepContents = document.querySelectorAll('.step-content');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const themeFlashcard = document.getElementById('theme-flashcard');
+        const exampleTabs = document.querySelectorAll('.example-tab');
+        
+        // Estado atual
+        let currentStep = 1;
+        const totalSteps = 6;
+        
+        // Event Listeners
+        stepIndicators.forEach(indicator => {
+            indicator.addEventListener('click', () => {
+                const step = parseInt(indicator.dataset.step);
+                goToStep(step);
+            });
+        });
+        
+        prevBtn.addEventListener('click', () => {
+            if (currentStep > 1) {
+                goToStep(currentStep - 1);
+            }
+        });
+        
+        nextBtn.addEventListener('click', () => {
+            if (currentStep < totalSteps) {
+                goToStep(currentStep + 1);
+            }
+        });
+        
+        // Flashcard interativo
+        themeFlashcard.addEventListener('click', () => {
+            const front = themeFlashcard.querySelector('.flashcard-front');
+            const back = themeFlashcard.querySelector('.flashcard-back');
+            
+            if (front.style.display !== 'none') {
+                front.style.display = 'none';
+                back.style.display = 'block';
+                themeFlashcard.classList.add('flipped');
+            } else {
+                front.style.display = 'block';
+                back.style.display = 'none';
+                themeFlashcard.classList.remove('flipped');
+            }
+        });
+        
+        // Tabs de exemplos
+        exampleTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class de todas as tabs
+                exampleTabs.forEach(t => t.classList.remove('active'));
+                // Adiciona active class na tab clicada
+                tab.classList.add('active');
+                
+                // Aqui você poderia trocar o conteúdo do exemplo
+                // baseado no data-example da tab
+            });
+        });
+        
+        // Funções
+        function goToStep(step) {
+            // Atualiza indicadores
+            stepIndicators.forEach(indicator => {
+                if (parseInt(indicator.dataset.step) === step) {
+                    indicator.classList.add('active');
+                } else {
+                    indicator.classList.remove('active');
+                }
+            });
+            
+            // Atualiza conteúdos
+            stepContents.forEach(content => {
+                if (content.id === `step-${step}`) {
+                    content.classList.add('active');
+                } else {
+                    content.classList.remove('active');
+                }
+            });
+            
+            // Atualiza navegação
+            prevBtn.disabled = step === 1;
+            nextBtn.disabled = step === totalSteps;
+            
+            currentStep = step;
+        }
+        
+        function analyzeIntroduction() {
+            const textarea = document.querySelector('#step-3 textarea');
+            const text = textarea.value.trim();
+            
+            if (text.length === 0) {
+                alert('Por favor, escreva uma introdução antes de analisar.');
+                return;
+            }
+            
+            // Análise simples (em um sistema real, isso seria mais sofisticado)
+            const analysis = {
+                length: text.length,
+                lines: text.split('\n').length,
+                hasThesis: text.toLowerCase().includes('fundamental') || 
+                          text.toLowerCase().includes('importante') ||
+                          text.toLowerCase().includes('necessário'),
+                hasContext: text.split('.').length >= 2,
+                wordCount: text.split(/\s+/).length
+            };
+            
+            // Preenche o modal com a análise
+            const modalContent = document.getElementById('modal-content');
+            modalContent.innerHTML = `
+                <p><strong>Seu texto tem ${analysis.wordCount} palavras</strong></p>
+                <p>${analysis.hasThesis ? '✅' : '❌'} Apresenta uma tese clara</p>
+                <p>${analysis.hasContext ? '✅' : '❌'} Contextualiza o tema</p>
+                <p>${analysis.lines >= 3 && analysis.lines <= 5 ? '✅' : '⚠️'} Tamanho adequado (${analysis.lines} linhas)</p>
+                
+                <div style="margin-top: 1.5rem; padding: 1rem; background: #f0f0f0; border-radius: 5px;">
+                    <strong>Sugestões de melhoria:</strong>
+                    <ul style="margin-top: 0.5rem; padding-left: 1.5rem;">
+                        <li>Certifique-se de apresentar seu ponto de vista claramente</li>
+                        <li>Use dados ou fatos para contextualizar</li>
+                        <li>Mantenha entre 4 e 5 linhas</li>
+                    </ul>
+                </div>
+            `;
+            
+            // Mostra o modal
+            document.getElementById('analysis-modal').style.display = 'flex';
+        }
+        
+        function closeModal() {
+            document.getElementById('analysis-modal').style.display = 'none';
+        }
+        
+        // Inicialização
+        goToStep(1);
+        
+        // Simula salvar rascunho
+        document.getElementById('save-draft').addEventListener('click', function() {
+            this.textContent = '✓ Rascunho Salvo!';
+            this.style.background = '#27ae60';
+            setTimeout(() => {
+                this.textContent = 'Salvar Rascunho';
+                this.style.background = '';
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
